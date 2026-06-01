@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Speed Test Internet</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div class="badge">Internet Speed Checker</div>
+      <h1>Speed Test Internet</h1>
+      <p>Uji ping, jitter, download, dan upload langsung dari browser kamu.</p>
+    </section>
+
+    <section class="dashboard">
+      <div class="gauge-card">
+        <div class="gauge">
+          <svg viewBox="0 0 220 220" aria-hidden="true">
+            <circle class="track" cx="110" cy="110" r="92" />
+            <circle class="progress" id="gaugeProgress" cx="110" cy="110" r="92" />
+          </svg>
+          <div class="gauge-text">
+            <span id="mainSpeed">0.00</span>
+            <small>Mbps</small>
+          </div>
+        </div>
+        <button id="startBtn">Mulai Test</button>
+        <p id="status">Siap memulai pengujian.</p>
+      </div>
+
+      <div class="results">
+        <article class="result-card">
+          <span>Ping</span>
+          <strong id="pingResult">-</strong>
+          <small>ms</small>
+        </article>
+        <article class="result-card">
+          <span>Jitter</span>
+          <strong id="jitterResult">-</strong>
+          <small>ms</small>
+        </article>
+        <article class="result-card download">
+          <span>Download</span>
+          <strong id="downloadResult">-</strong>
+          <small>Mbps</small>
+        </article>
+        <article class="result-card upload">
+          <span>Upload</span>
+          <strong id="uploadResult">-</strong>
+          <small>Mbps</small>
+        </article>
+      </div>
+    </section>
+
+    <section class="chart-wrap">
+      <h2>Grafik Kecepatan</h2>
+      <canvas id="speedChart" height="120"></canvas>
+    </section>
+
+    <section class="history-wrap">
+      <div class="history-head">
+        <h2>Riwayat Test</h2>
+        <button id="clearHistory" class="ghost">Hapus Riwayat</button>
+      </div>
+      <div id="historyList" class="history-list"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
